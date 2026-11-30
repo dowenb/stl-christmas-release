@@ -1,0 +1,65 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  createState, recordResult, isDelivered, applyNudge, delivered,
+  routeDay, endingFor, loadState, saveState,
+} from '../js/state.js';
+
+const fakeStorage = () => {
+  const m = new Map();
+  return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)) };
+};
+
+test('recording the same present twice counts once, latest wins', () => {
+  let s = recordResult(createState(), 1, 2);
+  s = recordResult(s, 1, 1);
+  assert.equal(delivered(s, 10), 1);
+  assert.ok(isDelivered(s, 1));
+  assert.ok(!isDelivered(s, 2));
+});
+
+test('recordResult does not mutate the old state', () => {
+  const a = createState();
+  recordResult(a, 1, 2);
+  assert.deepEqual(a, createState());
+});
+
+test('delivered clamps between 0 and max after nudges', () => {
+  const s = recordResult(createState(), 1, 2);
+  assert.equal(delivered(applyNudge(s, -5), 10), 0);
+  assert.equal(delivered(applyNudge(s, 50), 10), 10);
+  assert.equal(delivered(applyNudge(s, 1), 10), 3);
+});
+
+test('routeDay runs from 1 Dec to 25 Dec', () => {
+  assert.equal(routeDay(0, 24), 1);
+  assert.equal(routeDay(12, 24), 13);
+  assert.equal(routeDay(24, 24), 25);
+});
+
+test('endingFor tiers at 0.9, 0.6 and 0.3', () => {
+  assert.equal(endingFor(9, 10).title, 'Shipped on Christmas Day!');
+  assert.equal(endingFor(8.9, 10).title, 'Shipped, with a Boxing Day hotfix');
+  assert.equal(endingFor(6, 10).title, 'Shipped, with a Boxing Day hotfix');
+  assert.equal(endingFor(3, 10).title, 'Shipped to most of the world (beta)');
+  assert.equal(endingFor(2, 10).title, "Shipped anyway. It's Christmas!");
+  assert.ok(endingFor(0, 10).line.length > 0);
+});
+
+test('save then load round-trips the state', () => {
+  const st = fakeStorage();
+  const s = applyNudge(recordResult(createState(), 3, 2), 1);
+  saveState(st, s);
+  assert.deepEqual(loadState(st), s);
+});
+
+test('loadState falls back to a fresh state when storage misbehaves', () => {
+  const throwing = { getItem() { throw new Error('denied'); }, setItem() { throw new Error('denied'); } };
+  assert.deepEqual(loadState(throwing), createState());
+  assert.doesNotThrow(() => saveState(throwing, createState()));
+  const garbage = { getItem: () => '{garbage', setItem() {} };
+  assert.deepEqual(loadState(garbage), createState());
+  assert.deepEqual(loadState(null), createState());
+  const wrongShape = { getItem: () => '"hello"', setItem() {} };
+  assert.deepEqual(loadState(wrongShape), createState());
+});
