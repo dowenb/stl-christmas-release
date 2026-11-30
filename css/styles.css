@@ -12,6 +12,7 @@
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { min-height: 100%; }
+html { background: var(--night2); }
 body {
   font-family: 'Comic Neue', system-ui, sans-serif;
   font-weight: 700;
@@ -203,3 +204,39 @@ body::before {
 }
 #host[hidden] { display: none; }
 .host-hint { font-size: 14px; opacity: .6; }
+
+/* ---------- EMOJI ---------- */
+.etiles { display: flex; justify-content: center; gap: 22px; margin: 10px 0 6px; }
+.etile {
+  width: 150px; height: 150px; display: flex; align-items: center; justify-content: center; font-size: 96px;
+  background: #fff; border: 5px solid var(--ink); border-radius: 18px; box-shadow: 7px 7px 0 var(--ink); opacity: .55;
+}
+.etile.shown { opacity: 1; animation: popIn .45s cubic-bezier(.2,1.5,.4,1) both; }
+.eanswer {
+  margin: 22px auto 0; width: fit-content; font-family: 'Bangers', cursive; font-size: 56px; letter-spacing: 2px; color: var(--ink);
+  background: #fff; border: 5px solid var(--ink); border-radius: 14px; padding: 6px 30px; box-shadow: 7px 7px 0 var(--ink);
+  animation: popIn .5s cubic-bezier(.2,1.5,.4,1) both;
+}
+.eanswer.p2 { background: var(--p2); } .eanswer.p0 { background: var(--gold); }
+
+/* ---------- BOUNDARIES ---------- */
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; margin-top: 8px; }
+.chip { font-family: 'Bangers', cursive; font-size: 54px; min-width: 150px; text-align: center; letter-spacing: 1px; }
+.picks-left { text-align: center; font-family: 'Bangers', cursive; font-size: 28px; letter-spacing: 1px; margin-top: 16px; color: var(--gold); }
+
+/* ---------- MATCH ---------- */
+.match { display: grid; grid-template-columns: 1fr 1.6fr; gap: 28px; }
+.mcol { display: flex; flex-direction: column; gap: 14px; }
+.mterm { font-family: 'Bangers', cursive; font-size: 36px; letter-spacing: 1px; }
+.mterm[data-link]:not([data-link=""])::after, .mdesc[data-link]:not([data-link=""])::after {
+  content: attr(data-link); position: absolute; top: -14px; right: -12px; width: 40px; height: 40px; border-radius: 50%;
+  background: #2f6fe0; color: #fff; border: 3px solid var(--ink); font-family: 'Bangers', cursive; font-size: 24px;
+  display: flex; align-items: center; justify-content: center;
+}
+.mfix { display: block; font-family: 'Comic Neue', sans-serif; font-size: 20px; letter-spacing: 0; margin-top: 4px; }
+
+/* ---------- SPOT THE BUG ---------- */
+.mockapp { max-width: 1100px; margin: 0 auto; background: #fff; border: 5px solid var(--ink); border-radius: 18px; box-shadow: 9px 9px 0 var(--ink); overflow: hidden; }
+.mockbar { display: flex; justify-content: space-between; background: var(--red); color: #fff; font-family: 'Bangers', cursive; font-size: 30px; letter-spacing: 1px; padding: 8px 18px; border-bottom: 5px solid var(--ink); }
+.mockapp .hotspot { display: block; width: calc(100% - 32px); margin: 14px 16px; }
+.hnote { display: block; font-size: 22px; margin-top: 6px; font-style: italic; }

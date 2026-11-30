@@ -1,10 +1,18 @@
 import * as choice from './choice.js';
+import * as emoji from './emoji.js';
+import * as boundaries from './boundaries.js';
+import * as match from './match.js';
+import * as bug from './bug.js';
 
 // Round type -> renderer. Each renderer: render(el, challenge, onLocked(answer)).
 export const ROUNDS = {
   choice: choice.render,
   myth: choice.render,
   hottake: choice.render,
+  emoji: emoji.render,
+  boundaries: boundaries.render,
+  match: match.render,
+  bug: bug.render,
 };
 
 export const TYPE_LABELS = {
