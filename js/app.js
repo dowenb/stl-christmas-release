@@ -65,9 +65,13 @@ function renderClock(left) {
   $('clock').classList.toggle('warn', left > 0 && left <= 10 && timer?.running());
 }
 
+const TIMER_BUTTONS = ['startBtn', 'pauseBtn', 'resetBtn', 'minusBtn', 'plusBtn'];
+const setTimerButtons = (on) => TIMER_BUTTONS.forEach((id) => { $(id).disabled = !on; });
+
 function openChallenge(c) {
   timer?.pause();
   timer = createTimer({ seconds: c.seconds, onTick: renderClock, onExpire: codeFreeze });
+  setTimerButtons(true);
   renderClock(c.seconds);
 
   $('cTag').textContent = `🎁 #${c.id} · ${TYPE_LABELS[c.type]}`;
@@ -81,6 +85,7 @@ function openChallenge(c) {
 
 function lockIn(c, answer) {
   timer?.pause();
+  setTimerButtons(false); // after the reveal the clock is done: no CODE FREEZE over it
   renderClock(timer.remaining());
   const n = scoreAnswer(c, answer);
   const max = maxPresents(c);

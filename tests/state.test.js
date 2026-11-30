@@ -39,6 +39,18 @@ test('nudging past 0 or max never leaves the meter stuck', () => {
   assert.equal(delivered(high, 10), 9);
 });
 
+test('a nudge moves the meter at once even after a replay lowered the score', () => {
+  let s = recordResult(recordResult(createState(), 1, 2), 3, 4); // earned 6
+  s = applyNudge(s, -6, 36); // meter 0
+  s = recordResult(s, 3, 1); // replay: earned 3, meter still 0
+  assert.equal(delivered(s, 36), 0);
+  assert.equal(delivered(applyNudge(s, 1, 36), 36), 1);
+
+  let t = applyNudge(recordResult(createState(), 1, 2), 8, 10); // meter 10
+  t = recordResult(t, 2, 2); // earned rises, meter still 10
+  assert.equal(delivered(applyNudge(t, -1, 10), 10), 9);
+});
+
 test('routeDay runs from 1 Dec to 25 Dec', () => {
   assert.equal(routeDay(0, 24), 1);
   assert.equal(routeDay(12, 24), 13);

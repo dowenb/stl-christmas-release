@@ -4,7 +4,7 @@ export const CHALLENGES = [
   {
     id: 1, type: 'choice', seconds: 60,
     title: 'The Zero-Gift Order',
-    prompt: "The elves' new gift-order form accepts a quantity of 0. What's the best first move?",
+    prompt: "The elves' new gift-order form (1 to 10 gifts per order) accepts a quantity of 0. What's the best first move?",
     options: [
       { text: 'Ship it. Santa is very busy this week.', presents: 0 },
       { text: 'Explore the edges (0, -1, 1, 10, 11, a huge number, "two") and ask the Elf Product Owner what the rule should be', presents: 2 },
@@ -34,16 +34,16 @@ export const CHALLENGES = [
   },
   {
     id: 4, type: 'match', seconds: 90,
-    title: "The Elves' Test Layers",
-    prompt: 'Match each kind of testing to what the elves use it for.',
+    title: 'Ways the Elves Test',
+    prompt: 'Match each way of testing to what the elves use it for.',
     pairs: [
       { term: 'Unit testing', description: 'Checks one tiny toy part, such as a single wheel, on its own bench' },
       { term: 'Integration testing', description: 'Checks the wheel actually fits the axle from another workshop' },
       { term: 'End-to-end testing', description: 'Follows one gift from wish list to chimney' },
       { term: 'Exploratory testing', description: 'A curious elf plays with the toy to learn what nobody thought to check' },
     ],
-    why: "Each layer answers a different question. Fast, small checks catch mistakes early. Wider tests catch the gaps between teams' work. Exploration finds the surprises that no scripted check would think to look for.",
-    talkAbout: 'Which layer does your team lean on too much, and which one too little?',
+    why: "Each answers a different question. Unit, integration and end-to-end are levels of scope: small, fast checks catch mistakes early, and wider ones catch the gaps between teams' work. Exploratory testing is an approach you can use at any level, and it finds the surprises no scripted check would look for.",
+    talkAbout: 'Which of these does your team lean on too much, and which one too little?',
   },
   {
     id: 5, type: 'bug', seconds: 90, picks: 2,

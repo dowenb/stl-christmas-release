@@ -11,7 +11,7 @@ const earned = (s) => Object.values(s.results).reduce((n, p) => n + p, 0);
 
 // With max given, the nudge is kept so the total stays within 0..max, so the next nudge moves the meter at once.
 export function applyNudge(s, delta, max = Infinity) {
-  const total = Math.min(max, Math.max(0, earned(s) + s.nudge + delta));
+  const total = Math.min(max, Math.max(0, delivered(s, max) + delta)); // from the total on screen
   return { ...s, nudge: total - earned(s) };
 }
 

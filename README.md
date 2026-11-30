@@ -13,6 +13,8 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
+After editing a file, hard-reload (Cmd+Shift+R): browsers can cache the JS modules from a local server.
+
 Best shown full screen at 1920×1080. The host clicks everything on the players' behalf.
 
 ## Playing
