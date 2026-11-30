@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Software Testing Live: The Christmas Release</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎁</text></svg>">
+</head>
+<body>
+
+<!-- ============ HOME ============ -->
+<section id="home" class="view active">
+  <header class="masthead">
+    <div class="kicker">SANTA'S ELF ENGINEERING TEAM PRESENTS</div>
+    <h1 class="comic-title">SOFTWARE TESTING LIVE<br><span>THE CHRISTMAS RELEASE</span></h1>
+    <p class="cast-line" id="castLine"></p>
+  </header>
+  <div class="meter" id="meter" aria-live="polite">
+    <div class="meter-track"><div class="meter-fill" id="meterFill"></div><div class="sleigh" id="sleigh">🛷<span id="sleighDay">1 DEC</span></div></div>
+    <div class="meter-labels"><span>🎅 SPRINT START</span><strong id="meterCount">0 of 0 presents delivered</strong><span class="ship">SHIP IT: 25 DEC 🎄</span></div>
+  </div>
+  <div class="tree-row">
+    <span class="deco">🎄</span>
+    <div class="grid" id="grid"></div>
+    <span class="deco">🎄</span>
+  </div>
+  <div class="deco-row" aria-hidden="true">⭐ ❄️ 🧸 🚂 🪀 🔔 🍪 🦌 🧝 ❄️ ⭐</div>
+  <div class="release-row"><button class="btn btn-release" id="releaseBtn" hidden>🚀 IT'S RELEASE DAY! ▶</button></div>
+</section>
+
+<!-- ============ CHALLENGE ============ -->
+<section id="challenge" class="view">
+  <div class="challenge-inner">
+    <div class="challenge-head">
+      <div>
+        <div class="tag" id="cTag">🎁 #1 · MULTIPLE CHOICE</div>
+        <h2 class="comic-title challenge-title" id="cTitle">Title</h2>
+      </div>
+      <div class="timer-box">
+        <div class="clock" id="clock">01:00</div>
+        <div class="controls">
+          <button class="btn btn-small" id="minusBtn" aria-label="15 seconds less">−15s</button>
+          <button class="btn btn-small btn-start" id="startBtn">START</button>
+          <button class="btn btn-small btn-pause" id="pauseBtn">PAUSE</button>
+          <button class="btn btn-small btn-reset" id="resetBtn">RESET</button>
+          <button class="btn btn-small" id="plusBtn" aria-label="15 seconds more">+15s</button>
+        </div>
+      </div>
+    </div>
+    <p class="prompt" id="cPrompt">Prompt</p>
+    <div class="round" id="round"></div>
+    <div class="reveal" id="reveal" hidden>
+      <div class="reveal-head" id="rHead"></div>
+      <p class="why" id="rWhy"></p>
+      <p class="talk" id="rTalk"></p>
+    </div>
+    <div class="nav"><button class="btn" id="backBtn">◀ BACK TO THE TREE</button></div>
+  </div>
+</section>
+
+<!-- ============ ENDING ============ -->
+<section id="ending" class="view">
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <div class="ending-inner">
+    <div class="kicker">25 DECEMBER · RELEASE DAY</div>
+    <h2 class="comic-title ending-title" id="eTitle">Shipped!</h2>
+    <p class="ending-count" id="eCount"></p>
+    <p class="ending-line" id="eLine"></p>
+    <div class="nav"><button class="btn" id="endBackBtn">◀ BACK TO THE TREE</button></div>
+  </div>
+</section>
+
+<!-- ============ CODE FREEZE ============ -->
+<div id="freeze">
+  <div class="burst" id="burst">
+    <svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <polygon class="spinner" id="starBack" fill="#2f6fe0" points=""></polygon>
+      <polygon id="starFront" fill="#e9f6ff" stroke="#111" stroke-width="3" points=""></polygon>
+    </svg>
+    <div class="label">
+      <div class="big">CODE<br>FREEZE!</div>
+      <div class="small" id="freezeLine">The sleigh is leaving. Final answers, please!</div>
+      <div class="tap">tap anywhere: you can still answer</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HOST PANEL (press H) ============ -->
+<aside id="host" hidden>
+  <strong>HOST</strong>
+  <button class="btn btn-small" id="nudgeDown">−1 🎁</button>
+  <button class="btn btn-small" id="nudgeUp">+1 🎁</button>
+  <button class="btn btn-small btn-reset" id="resetShow">Reset show</button>
+  <span class="host-hint">H to hide</span>
+</aside>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

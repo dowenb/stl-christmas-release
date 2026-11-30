@@ -132,7 +132,7 @@ export const CHALLENGES = [
   {
     id: 12, type: 'hottake', seconds: 90,
     title: 'Hot Take by the Fire',
-    prompt: 'Defend the indefensible: "Testing on Christmas Eve, in production, is the only REAL testing." Host, pick the verdict!',
+    prompt: 'Defend the indefensible: "Testing on Christmas Eve, in production, is the only REAL testing." {host}, pick the verdict!',
     options: [
       { text: 'Convinced the elves! 🎁🎁', presents: 2 },
       { text: 'Fair point, but… 🎁', presents: 1 },

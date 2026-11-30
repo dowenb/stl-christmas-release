@@ -7,11 +7,16 @@ export const recordResult = (s, id, presents) => ({ ...s, results: { ...s.result
 
 export const isDelivered = (s, id) => Object.hasOwn(s.results, id);
 
-export const applyNudge = (s, delta) => ({ ...s, nudge: s.nudge + delta });
+const earned = (s) => Object.values(s.results).reduce((n, p) => n + p, 0);
+
+// With max given, the nudge is kept so the total stays within 0..max, so the next nudge moves the meter at once.
+export function applyNudge(s, delta, max = Infinity) {
+  const total = Math.min(max, Math.max(0, earned(s) + s.nudge + delta));
+  return { ...s, nudge: total - earned(s) };
+}
 
 export function delivered(s, max) {
-  const sum = Object.values(s.results).reduce((n, p) => n + p, 0) + s.nudge;
-  return Math.min(max, Math.max(0, sum));
+  return Math.min(max, Math.max(0, earned(s) + s.nudge));
 }
 
 export const routeDay = (count, max) => 1 + Math.round((24 * count) / (max || 1));

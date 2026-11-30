@@ -31,6 +31,14 @@ test('delivered clamps between 0 and max after nudges', () => {
   assert.equal(delivered(applyNudge(s, 1), 10), 3);
 });
 
+test('nudging past 0 or max never leaves the meter stuck', () => {
+  const s = recordResult(createState(), 1, 2);
+  const low = applyNudge(applyNudge(s, -5, 10), 1, 10);
+  assert.equal(delivered(low, 10), 1);
+  const high = applyNudge(applyNudge(s, 50, 10), -1, 10);
+  assert.equal(delivered(high, 10), 9);
+});
+
 test('routeDay runs from 1 Dec to 25 Dec', () => {
   assert.equal(routeDay(0, 24), 1);
   assert.equal(routeDay(12, 24), 13);
