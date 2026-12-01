@@ -5,6 +5,9 @@ export const CAST = {
   players: ['Gary', 'Ujjwal'],
 };
 
+// Seconds of "3, 2, 1, GO!" before each challenge timer starts. 0 starts it straight away.
+export const COUNTDOWN_SECONDS = 3;
+
 export function playersText({ players }) {
   if (!players.length) return 'the elves';
   if (players.length === 1) return players[0];

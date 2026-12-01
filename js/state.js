@@ -22,9 +22,8 @@ export function delivered(s, max) {
 export const routeDay = (count, max) => 1 + Math.round((24 * count) / (max || 1));
 
 const ENDINGS = [
-  [0.9, 'Shipped on Christmas Day!', 'Every feature wrapped, tested and under the tree. The elves are taking January off.'],
-  [0.6, 'Shipped, with a Boxing Day hotfix', 'Most gifts landed perfectly. One or two need a patch after the turkey.'],
-  [0.3, 'Shipped to most of the world (beta)', 'A partial rollout! Santa is calling it a canary release.'],
+  [0.75, 'Shipped on Christmas Day!', 'Every feature wrapped, tested and under the tree. The elves are taking January off.'],
+  [0.4, 'Shipped, with a Boxing Day hotfix', 'Most gifts landed perfectly. One or two need a patch after the turkey.'],
   [0, "Shipped anyway. It's Christmas!", 'It is held together with tinsel and hope, but the sleigh took off.'],
 ];
 

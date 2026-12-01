@@ -57,12 +57,11 @@ test('routeDay runs from 1 Dec to 25 Dec', () => {
   assert.equal(routeDay(24, 24), 25);
 });
 
-test('endingFor tiers at 0.9, 0.6 and 0.3', () => {
-  assert.equal(endingFor(9, 10).title, 'Shipped on Christmas Day!');
-  assert.equal(endingFor(8.9, 10).title, 'Shipped, with a Boxing Day hotfix');
-  assert.equal(endingFor(6, 10).title, 'Shipped, with a Boxing Day hotfix');
-  assert.equal(endingFor(3, 10).title, 'Shipped to most of the world (beta)');
-  assert.equal(endingFor(2, 10).title, "Shipped anyway. It's Christmas!");
+test('three endings at 0.75 and 0.4; the best needs no 100%', () => {
+  assert.equal(endingFor(75, 100).title, 'Shipped on Christmas Day!');
+  assert.equal(endingFor(74, 100).title, 'Shipped, with a Boxing Day hotfix');
+  assert.equal(endingFor(40, 100).title, 'Shipped, with a Boxing Day hotfix');
+  assert.equal(endingFor(39, 100).title, "Shipped anyway. It's Christmas!");
   assert.ok(endingFor(0, 10).line.length > 0);
 });
 

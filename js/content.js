@@ -2,7 +2,7 @@
 // presents: 2 = best, 1 = defensible, 0 = trap. Answer shapes are described in js/scoring.js.
 export const CHALLENGES = [
   {
-    id: 1, type: 'choice', seconds: 60,
+    id: 1, type: 'choice', seconds: 120,
     title: 'The Zero-Gift Order',
     prompt: "The elves' new gift-order form (1 to 10 gifts per order) accepts a quantity of 0. What's the best first move?",
     options: [
@@ -15,7 +15,7 @@ export const CHALLENGES = [
     talkAbout: 'What is the strangest value you have ever typed into a form, and what did it break?',
   },
   {
-    id: 2, type: 'emoji', seconds: 60,
+    id: 2, type: 'emoji', seconds: 120,
     title: 'Emoji Sleigh Ride #1',
     prompt: 'Name the testing topic from the emojis. Each one you reveal costs a little sleigh fuel!',
     emojis: ['🧭', '🗺️', '🔦', '📝', '🧝'],
@@ -24,7 +24,7 @@ export const CHALLENGES = [
     talkAbout: 'How do you run an exploratory session with the whole team, not just the testers?',
   },
   {
-    id: 3, type: 'boundaries', seconds: 90,
+    id: 3, type: 'boundaries', seconds: 120,
     title: 'Wish List Limits',
     prompt: 'Rule: "Each child may wish for 1 to 10 gifts" (whole numbers). Pick the boundary values you would test first.',
     values: [0, 1, 5, 7, 10, 11, 50],
@@ -33,7 +33,7 @@ export const CHALLENGES = [
     talkAbout: 'Have you shipped an off-by-one bug? How was it found?',
   },
   {
-    id: 4, type: 'match', seconds: 90,
+    id: 4, type: 'match', seconds: 120,
     title: 'Ways the Elves Test',
     prompt: 'Match each way of testing to what the elves use it for.',
     pairs: [
@@ -46,7 +46,7 @@ export const CHALLENGES = [
     talkAbout: 'Which of these does your team lean on too much, and which one too little?',
   },
   {
-    id: 5, type: 'bug', seconds: 90, picks: 2,
+    id: 5, type: 'bug', seconds: 120, picks: 2,
     title: 'The Sleigh Route Planner',
     prompt: 'Here is the route planner screen for the big night. You have 2 picks: tap the bugs that matter most.',
     hotspots: [
@@ -60,7 +60,7 @@ export const CHALLENGES = [
     talkAbout: 'How does your team decide which bugs get fixed before release?',
   },
   {
-    id: 6, type: 'myth', seconds: 45,
+    id: 6, type: 'myth', seconds: 120,
     title: 'Myth or Fact?',
     prompt: '"Once the elves automate all their tests, Santa will not need testers any more."',
     options: [
@@ -72,7 +72,7 @@ export const CHALLENGES = [
     talkAbout: 'What is something you test that you would never want to automate?',
   },
   {
-    id: 7, type: 'choice', seconds: 60,
+    id: 7, type: 'choice', seconds: 120,
     title: 'Works on Santa’s Laptop',
     prompt: 'The new Toy Tracker feature works on Santa’s laptop. Release day is 25 December. Is it done?',
     options: [
@@ -85,7 +85,7 @@ export const CHALLENGES = [
     talkAbout: 'That shiny new feature works, so what? How do you know it is actually helping anyone?',
   },
   {
-    id: 8, type: 'emoji', seconds: 60,
+    id: 8, type: 'emoji', seconds: 120,
     title: 'Emoji Sleigh Ride #2',
     prompt: 'Name the thing every engineering elf has done this week. Each emoji you reveal costs sleigh fuel!',
     emojis: ['🐃', '✂️', '💈', '⏰', '😩'],
@@ -94,7 +94,7 @@ export const CHALLENGES = [
     talkAbout: 'What is the biggest yak you have had to shave just to start testing something?',
   },
   {
-    id: 9, type: 'boundaries', seconds: 90,
+    id: 9, type: 'boundaries', seconds: 120,
     title: 'Sleigh Load Limit',
     prompt: 'Rule: "The sleigh carries 0.5 kg to 500 kg", measured to 0.1 kg. Pick the boundary values.',
     values: [0.4, 0.5, 1, 42, 250, 500, 500.1],
@@ -103,7 +103,7 @@ export const CHALLENGES = [
     talkAbout: 'When did a decimal, a rounding rule or a unit catch you out?',
   },
   {
-    id: 10, type: 'match', seconds: 90,
+    id: 10, type: 'match', seconds: 120,
     title: "Workshop Jargon",
     prompt: 'Match each testing term to its workshop meaning.',
     pairs: [
@@ -116,7 +116,7 @@ export const CHALLENGES = [
     talkAbout: 'Which testing word causes the most confusion in your team?',
   },
   {
-    id: 11, type: 'bug', seconds: 90, picks: 2,
+    id: 11, type: 'bug', seconds: 120, picks: 2,
     title: 'The Gift Tracker App',
     prompt: 'The web gift tracker is now a mobile app. You have 2 picks: tap the bugs that matter most.',
     hotspots: [
@@ -130,7 +130,7 @@ export const CHALLENGES = [
     talkAbout: 'What mobile-only bug has surprised you most?',
   },
   {
-    id: 12, type: 'hottake', seconds: 90,
+    id: 12, type: 'hottake', seconds: 120,
     title: 'Hot Take by the Fire',
     prompt: 'Defend the indefensible: "Testing on Christmas Eve, in production, is the only REAL testing." {host}, pick the verdict!',
     options: [

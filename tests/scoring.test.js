@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { scoreAnswer, maxPresents, totalMax } from '../js/scoring.js';
+import { scoreAnswer, maxPresents, totalMax, outcome } from '../js/scoring.js';
 
 const choice = { type: 'choice', options: [{ text: 'a', presents: 0 }, { text: 'b', presents: 1 }, { text: 'c', presents: 2 }] };
 const emoji = { type: 'emoji', emojis: ['🧭', '🗺️', '🔦', '🧝'], answer: 'Exploratory testing' };
@@ -41,4 +41,10 @@ test('bug: sum of picked hotspots, max is the best `picks` hotspots', () => {
 
 test('totalMax sums every challenge max', () => {
   assert.equal(totalMax([choice, emoji, bounds, match, bug]), 2 + 2 + 4 + 4 + 3);
+});
+
+test('outcome is full, partial or none', () => {
+  assert.equal(outcome(2, 2), 'full');
+  assert.equal(outcome(1, 2), 'partial');
+  assert.equal(outcome(0, 2), 'none');
 });

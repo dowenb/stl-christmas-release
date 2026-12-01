@@ -19,11 +19,11 @@ Best shown full screen at 1920×1080. The host clicks everything on the players'
 
 ## Playing
 
-- **Home:** pick a present. Delivered presents go grey, and the sleigh moves toward "SHIP IT: 25 DEC".
-- **Challenge:** start the timer, take the players' answer, and press **LOCK IT IN**. The reveal shows the presents earned, why, and a talking point.
+- **Home:** pick a present. Played presents go grey with a stamp: delivered, partly delivered or not delivered. The sleigh moves toward "SHIP IT: 25 DEC".
+- **Challenge:** a 3-2-1 countdown plays, then the 2-minute timer starts by itself. Take the players' answer and press **LOCK IT IN**. The reveal shows the presents earned, why, and a talking point.
 - **CODE FREEZE!** appears when the timer runs out. It is for pacing only: it never changes the score, and the players can still answer.
-- **Release day:** once all 12 presents are delivered, a button opens the ending screen.
-- **Host panel:** press **H** to nudge the presents count (−1/+1) or reset the show. Progress is saved in the browser, so a refresh mid-show keeps your place.
+- **Release day:** once all 12 presents are played, a button opens the ending screen. There are three endings: under 40%, 40–74%, and 75% or more.
+- **Host window:** press **H** on the game screen to open `host.html` in its own window. Drag it to your own screen: it shows the current answer before the reveal, and has the timer controls, the presents nudge (−1/+1) and reset. Both windows must be in the same browser, on the same site. Progress is saved in the browser, so a refresh mid-show keeps your place.
 
 ## The rounds (two of each)
 
@@ -39,6 +39,7 @@ Best shown full screen at 1920×1080. The host clicks everything on the players'
 ## Make it yours
 
 - **Names:** edit `js/cast.js`. Content can use `{host}` and `{players}`.
+- **Countdown:** `COUNTDOWN_SECONDS` in `js/cast.js` (default 3).
 - **Questions:** edit `js/content.js`. Run `npm test` afterwards: the content test checks every challenge has the right shape.
 
 ## Tests

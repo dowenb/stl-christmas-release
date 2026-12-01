@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Host: The Christmas Release</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎅</text></svg>">
+</head>
+<body class="hostpage">
+<main class="hostview">
+  <div class="kicker">HOST ONLY · KEEP OFF THE SHARED SCREEN</div>
+  <p class="host-status" id="hStatus">Waiting for the game window… (open the game, then press H there)</p>
+
+  <section class="host-card" id="hChallenge" hidden>
+    <div class="tag" id="hTag"></div>
+    <h2 class="host-title" id="hTitle"></h2>
+    <div class="clock" id="hClock">02:00</div>
+    <div class="controls">
+      <button class="btn btn-small" data-action="add" data-delta="-15" aria-label="15 seconds less">−15s</button>
+      <button class="btn btn-small btn-start" data-action="start">START</button>
+      <button class="btn btn-small btn-pause" data-action="pause">PAUSE</button>
+      <button class="btn btn-small btn-reset" data-action="reset">RESET</button>
+      <button class="btn btn-small" data-action="add" data-delta="15" aria-label="15 seconds more">+15s</button>
+    </div>
+    <h3>Answer</h3>
+    <ul class="host-answer" id="hAnswer"></ul>
+  </section>
+
+  <section class="host-card host-row">
+    <strong id="hCount">🎁 –</strong>
+    <button class="btn btn-small" id="nudgeDown">−1 🎁</button>
+    <button class="btn btn-small" id="nudgeUp">+1 🎁</button>
+    <button class="btn btn-small btn-reset" id="resetShow">Reset show</button>
+  </section>
+</main>
+<script type="module" src="js/host.js"></script>
+</body>
+</html>

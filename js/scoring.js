@@ -33,4 +33,7 @@ export function maxPresents(c) {
   }
 }
 
-export const totalMax = (challenges) => challenges.reduce((n, c) => n + maxPresents(c), 0);
+// How a delivered present went: 'full', 'partial' or 'none'.
+export const outcome = (n, max) => (n >= max ? 'full' : n > 0 ? 'partial' : 'none');
+
+export const totalMax =(challenges) => challenges.reduce((n, c) => n + maxPresents(c), 0);

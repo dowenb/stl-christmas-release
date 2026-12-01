@@ -14,6 +14,8 @@
 
 <!-- ============ HOME ============ -->
 <section id="home" class="view active">
+  <div class="snow" id="homeSnow" aria-hidden="true"></div>
+  <div class="lights" id="lights" aria-hidden="true"></div>
   <header class="masthead">
     <div class="kicker">SANTA'S ELF ENGINEERING TEAM PRESENTS</div>
     <h1 class="comic-title">SOFTWARE TESTING LIVE<br><span>THE CHRISTMAS RELEASE</span></h1>
@@ -41,14 +43,7 @@
         <h2 class="comic-title challenge-title" id="cTitle">Title</h2>
       </div>
       <div class="timer-box">
-        <div class="clock" id="clock">01:00</div>
-        <div class="controls">
-          <button class="btn btn-small" id="minusBtn" aria-label="15 seconds less">−15s</button>
-          <button class="btn btn-small btn-start" id="startBtn">START</button>
-          <button class="btn btn-small btn-pause" id="pauseBtn">PAUSE</button>
-          <button class="btn btn-small btn-reset" id="resetBtn">RESET</button>
-          <button class="btn btn-small" id="plusBtn" aria-label="15 seconds more">+15s</button>
-        </div>
+        <div class="clock" id="clock">02:00</div>
       </div>
     </div>
     <p class="prompt" id="cPrompt">Prompt</p>
@@ -89,14 +84,14 @@
   </div>
 </div>
 
-<!-- ============ HOST PANEL (press H) ============ -->
-<aside id="host" hidden>
-  <strong>HOST</strong>
-  <button class="btn btn-small" id="nudgeDown">−1 🎁</button>
-  <button class="btn btn-small" id="nudgeUp">+1 🎁</button>
-  <button class="btn btn-small btn-reset" id="resetShow">Reset show</button>
-  <span class="host-hint">H to hide</span>
-</aside>
+<!-- ============ PRE-START COUNTDOWN ============ -->
+<div id="countdown" aria-live="assertive">
+  <div class="count-inner">
+    <div class="kicker">SLEIGH LAUNCHING IN…</div>
+    <div class="count-num" id="countNum">3</div>
+  </div>
+</div>
+
 
 <script type="module" src="js/app.js"></script>
 </body>
