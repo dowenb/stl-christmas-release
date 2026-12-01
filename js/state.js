@@ -1,9 +1,12 @@
 const KEY = 'stl-xmas-v1';
 
-export const createState = () => ({ results: {}, nudge: 0 });
+export const createState = () => ({ results: {}, answers: {}, nudge: 0 });
 
 // Replaces any earlier result for this present, so replaying never double counts.
-export const recordResult = (s, id, presents) => ({ ...s, results: { ...s.results, [id]: presents } });
+// The answer is kept so a revisit can show the present in its answered state.
+export const recordResult = (s, id, presents, answer) => ({
+  ...s, results: { ...s.results, [id]: presents }, answers: { ...s.answers, [id]: answer },
+});
 
 export const isDelivered = (s, id) => Object.hasOwn(s.results, id);
 
@@ -36,7 +39,7 @@ export function endingFor(count, max) {
 export function loadState(storage) {
   try {
     const s = JSON.parse(storage.getItem(KEY));
-    if (s && s.results && typeof s.results === 'object' && typeof s.nudge === 'number') return s;
+    if (s && s.results && typeof s.results === 'object' && typeof s.nudge === 'number') return { answers: {}, ...s };
   } catch { /* no storage, blocked storage or bad JSON: start fresh */ }
   return createState();
 }

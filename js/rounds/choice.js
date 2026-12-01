@@ -1,7 +1,7 @@
 // Multiple choice, myth or fact, and hot-take verdicts: pick one option, lock it in.
-import { h, lockButton, presentsBadge, worthClass } from './ui.js';
+import { h, lockButton, presentsBadge, worthClass, relock } from './ui.js';
 
-export function render(el, c, onLocked) {
+export function render(el, c, onLocked, saved) {
   let picked = null;
   const buttons = c.options.map((o, i) => h('button', {
     class: 'option',
@@ -23,4 +23,9 @@ export function render(el, c, onLocked) {
   });
 
   el.append(h('div', { class: `options ${c.type}` }, buttons), h('div', { class: 'round-actions' }, lock));
+  if (saved) {
+    picked = saved.optionIndex;
+    buttons[picked]?.classList.add('selected');
+    relock(lock);
+  }
 }

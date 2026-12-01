@@ -8,3 +8,6 @@ Thumbs.db
 # Logs
 *.log
 .superpowers/
+
+# Playwright MCP screenshots and snapshots
+.playwright-mcp/

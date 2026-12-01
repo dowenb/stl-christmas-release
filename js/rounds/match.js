@@ -1,7 +1,7 @@
 // Click a term, then a description, to link them. Click a linked item to unlink it.
-import { h, lockButton, shuffle } from './ui.js';
+import { h, lockButton, shuffle, relock } from './ui.js';
 
-export function render(el, c, onLocked) {
+export function render(el, c, onLocked, saved) {
   const links = new Map(); // termIndex -> descIndex (original pair index)
   let active = null;
 
@@ -51,4 +51,9 @@ export function render(el, c, onLocked) {
     h('div', { class: 'round-actions' }, lock),
   );
   paint();
+  if (saved) {
+    saved.links.forEach(([t, d]) => links.set(t, d));
+    paint();
+    relock(lock);
+  }
 }

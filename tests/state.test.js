@@ -67,7 +67,7 @@ test('three endings at 0.75 and 0.4; the best needs no 100%', () => {
 
 test('save then load round-trips the state', () => {
   const st = fakeStorage();
-  const s = applyNudge(recordResult(createState(), 3, 2), 1);
+  const s = applyNudge(recordResult(createState(), 3, 2, { selected: [0, 1] }), 1);
   saveState(st, s);
   assert.deepEqual(loadState(st), s);
 });
@@ -81,4 +81,11 @@ test('loadState falls back to a fresh state when storage misbehaves', () => {
   assert.deepEqual(loadState(null), createState());
   const wrongShape = { getItem: () => '"hello"', setItem() {} };
   assert.deepEqual(loadState(wrongShape), createState());
+});
+
+test('the answer is kept with the result, and old saves still load', () => {
+  const s = recordResult(createState(), 4, 1, { optionIndex: 2 });
+  assert.deepEqual(s.answers[4], { optionIndex: 2 });
+  const old = { getItem: () => JSON.stringify({ results: { 1: 2 }, nudge: 0 }), setItem() {} };
+  assert.deepEqual(loadState(old).answers, {});
 });

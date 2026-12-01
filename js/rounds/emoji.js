@@ -1,7 +1,7 @@
 // Emoji clues reveal one at a time; naming it sooner delivers more presents.
 import { h } from './ui.js';
 
-export function render(el, c, onLocked) {
+export function render(el, c, onLocked, saved) {
   let revealed = 1;
   let locked = false;
   const tiles = c.emojis.map((e, i) => h('div', { class: `etile${i < revealed ? ' shown' : ''}` }, i < revealed ? e : '🎁'));
@@ -28,4 +28,8 @@ export function render(el, c, onLocked) {
   const giveUp = h('button', { class: 'btn btn-reset', onclick: () => finish(false) }, 'SHOW ANSWER');
 
   el.append(h('div', { class: 'etiles' }, tiles), answer, h('div', { class: 'round-actions' }, next, got, giveUp));
+  if (saved) {
+    revealed = saved.revealed;
+    finish(saved.solved);
+  }
 }

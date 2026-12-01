@@ -115,9 +115,10 @@ function openChallenge(c) {
   $('cPrompt').textContent = fillCast(c.prompt);
   $('reveal').hidden = true;
   $('round').replaceChildren();
-  ROUNDS[c.type]($('round'), c, (answer) => lockIn(c, answer));
+  // A played present opens in its answered state: no countdown, no timer.
+  ROUNDS[c.type]($('round'), c, (answer) => lockIn(c, answer), state.answers[c.id]);
   show('challenge');
-  countdown(COUNTDOWN_SECONDS);
+  if (!locked) countdown(COUNTDOWN_SECONDS);
 }
 
 function lockIn(c, answer) {
@@ -127,7 +128,7 @@ function lockIn(c, answer) {
   renderClock(timer.remaining());
   const n = scoreAnswer(c, answer);
   const max = maxPresents(c);
-  state = recordResult(state, c.id, n);
+  state = recordResult(state, c.id, n, answer);
   save();
 
   const head = outcome(n, max) === 'full' ? `🎉 Full delivery! ${PLAYERS} delivered 🎁 × ${n}`

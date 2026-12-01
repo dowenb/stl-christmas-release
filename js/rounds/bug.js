@@ -1,7 +1,7 @@
 // A mock elf app. Tap up to `picks` rows that look like bugs.
-import { h, lockButton, presentsBadge, worthClass } from './ui.js';
+import { h, lockButton, presentsBadge, worthClass, relock } from './ui.js';
 
-export function render(el, c, onLocked) {
+export function render(el, c, onLocked, saved) {
   const selected = new Set();
   const counter = h('div', { class: 'picks-left' });
   const updateCounter = () => { counter.textContent = `${c.picks - selected.size} of ${c.picks} picks left`; };
@@ -35,4 +35,9 @@ export function render(el, c, onLocked) {
     counter,
     h('div', { class: 'round-actions' }, lock),
   );
+  if (saved) {
+    saved.selected.forEach((id) => selected.add(id));
+    rows.forEach((row, i) => row.classList.toggle('selected', selected.has(c.hotspots[i].id)));
+    relock(lock);
+  }
 }

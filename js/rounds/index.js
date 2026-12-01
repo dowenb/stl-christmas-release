@@ -4,7 +4,8 @@ import * as boundaries from './boundaries.js';
 import * as match from './match.js';
 import * as bug from './bug.js';
 
-// Round type -> renderer. Each renderer: render(el, challenge, onLocked(answer)).
+// Round type -> renderer. Each renderer: render(el, challenge, onLocked(answer), savedAnswer?).
+// With a saved answer the round opens already locked in and revealed.
 export const ROUNDS = {
   choice: choice.render,
   myth: choice.render,

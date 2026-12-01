@@ -1,7 +1,7 @@
 // Tap the boundary values. Picks are capped at the number of real edges.
-import { h, lockButton, presentsBadge, worthClass, shuffle } from './ui.js';
+import { h, lockButton, presentsBadge, worthClass, shuffle, relock } from './ui.js';
 
-export function render(el, c, onLocked) {
+export function render(el, c, onLocked, saved) {
   const picks = c.edges.length;
   const selected = new Set();
   const counter = h('div', { class: 'picks-left' });
@@ -35,4 +35,9 @@ export function render(el, c, onLocked) {
 
   updateCounter();
   el.append(h('div', { class: 'chips' }, chips), counter, h('div', { class: 'round-actions' }, lock));
+  if (saved) {
+    saved.selected.forEach((v) => selected.add(v));
+    chips.forEach((chip) => chip.classList.toggle('selected', selected.has(Number(chip.dataset.value))));
+    relock(lock);
+  }
 }

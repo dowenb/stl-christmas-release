@@ -29,6 +29,12 @@ export function lockButton(onLock) {
   return btn;
 }
 
+// Lock a round in with a saved answer already applied (revisiting a played present).
+export function relock(btn) {
+  btn.disabled = false;
+  btn.click();
+}
+
 export function shuffle(list) {
   const a = [...list];
   for (let i = a.length - 1; i > 0; i--) {
