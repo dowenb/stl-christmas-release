@@ -118,8 +118,24 @@ function openChallenge(c) {
   // A played present opens in its answered state: no countdown, no timer.
   ROUNDS[c.type]($('round'), c, (answer) => lockIn(c, answer), state.answers[c.id]);
   show('challenge');
+  fitChallenge();
   if (!locked) countdown(COUNTDOWN_SECONDS);
 }
+
+// Shrink the challenge to fit the screen, reveal included, so nobody scrolls on stream.
+// Never below 60% so text stays readable: past that the page scrolls as before.
+// Transform, not zoom, so the match lines' offsets stay right.
+function fitChallenge() {
+  const inner = document.querySelector('.challenge-inner');
+  inner.style.transform = inner.style.marginBottom = '';
+  const cs = getComputedStyle($('challenge'));
+  const room = innerHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  const z = Math.min(1, Math.max(0.6, room / (inner.offsetHeight || room)));
+  if (z === 1) return;
+  inner.style.transform = `scale(${z})`;
+  inner.style.marginBottom = `${inner.offsetHeight * (z - 1)}px`; // the transform leaves the old height behind
+}
+window.addEventListener('resize', () => { if (current) fitChallenge(); });
 
 function lockIn(c, answer) {
   timer?.pause();
@@ -138,6 +154,7 @@ function lockIn(c, answer) {
   $('rWhy').textContent = fillCast(c.why);
   $('rTalk').textContent = fillCast(c.talkAbout);
   $('reveal').hidden = false;
+  fitChallenge();
   $('reveal').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
@@ -229,6 +246,7 @@ if (channel) {
     if (m.type === 'resetShow') {
       state = createState();
       save();
+      $('home').classList.remove('started'); // back to the start screen
       goHome();
     }
     broadcast(); // also answers the host's 'hello'
@@ -239,4 +257,22 @@ $('lights').replaceChildren(...Array.from({ length: 30 }, (_, i) => h('span', { 
 $('homeSnow').replaceChildren(...Array.from({ length: 24 }, () => h('span', {
   style: `left:${Math.random() * 100}%;animation-duration:${8 + Math.random() * 8}s;animation-delay:${-Math.random() * 12}s`,
 }, '❄️')));
+// A fresh show opens on the start screen; a refresh mid-show goes straight back to the tree.
+$('home').classList.toggle('started', Object.keys(state.results).length > 0);
 renderHome();
+
+/* ---------- START THE SPRINT: snow wall wipes to the tree ---------- */
+$('goBtn').onclick = async () => {
+  const start = () => $('home').classList.add('started');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return start();
+  const rush = $('rush');
+  rush.classList.add('show');
+  // In: the solid snow covers the whole screen (its fading edge is off to the left).
+  await rush.animate([{ transform: 'translateX(calc(-130vw - 900px))' }, { transform: 'translateX(-30vw)' }],
+    { duration: 1100, easing: 'ease-in', fill: 'forwards' }).finished;
+  start();
+  // Out: the snow clears off to the right, revealing the tree.
+  await rush.animate([{ transform: 'translateX(-30vw)' }, { transform: 'translateX(110vw)' }],
+    { duration: 700, easing: 'ease-out', fill: 'forwards' }).finished;
+  rush.classList.remove('show');
+};

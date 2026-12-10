@@ -89,3 +89,14 @@ test('the answer is kept with the result, and old saves still load', () => {
   const old = { getItem: () => JSON.stringify({ results: { 1: 2 }, nudge: 0 }), setItem() {} };
   assert.deepEqual(loadState(old).answers, {});
 });
+
+test('playing every present through hits the target: full marks fill the meter and earn the best ending', async () => {
+  const { CHALLENGES } = await import('../js/content.js');
+  const { maxPresents, totalMax } = await import('../js/scoring.js');
+  const MAX = totalMax(CHALLENGES);
+  const play = (share) => CHALLENGES.reduce((s, c) => recordResult(s, c.id, Math.floor(maxPresents(c) * share)), createState());
+  assert.equal(delivered(play(1), MAX), MAX);
+  assert.equal(endingFor(delivered(play(1), MAX), MAX).title, 'Shipped on Christmas Day!');
+  assert.equal(endingFor(delivered(play(0.5), MAX), MAX).title, 'Shipped, with a Boxing Day hotfix');
+  assert.equal(endingFor(delivered(play(0), MAX), MAX).title, "Shipped anyway. It's Christmas!");
+});

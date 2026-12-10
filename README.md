@@ -19,21 +19,22 @@ Best shown full screen at 1920×1080. The host clicks everything on the players'
 
 ## Playing
 
+- **Start:** a fresh show opens on a title screen. Press **START THE SPRINT!** and Santa and two elves sweep a wall of snow across to the tree. A refresh mid-show skips straight to the tree; a reset from the host window returns to the start screen.
 - **Home:** pick a present. Played presents go grey with a stamp: delivered, partly delivered or not delivered. The sleigh moves toward "SHIP IT: 25 DEC".
 - **Challenge:** a 3-2-1 countdown plays, then the 2-minute timer starts by itself. Take the players' answer and press **LOCK IT IN**. The reveal shows the presents earned, why, and a talking point.
 - **CODE FREEZE!** appears when the timer runs out. It is for pacing only: it never changes the score, and the players can still answer.
 - **Release day:** once all 12 presents are played, a button opens the ending screen. There are three endings: under 40%, 40–74%, and 75% or more.
 - **Host window:** press **H** on the game screen to open `host.html` in its own window. Drag it to your own screen: it shows the current answer before the reveal, and has the timer controls, the presents nudge (−1/+1) and reset. Both windows must be in the same browser, on the same site. Progress is saved in the browser, so a refresh mid-show keeps your place.
 
-## The rounds (two of each)
+## The rounds
 
 | Round | How it scores |
 |---|---|
 | Multiple choice | best answer 2, defensible 1, trap 0 |
-| Emoji sleigh ride | name it within the first half of the emojis for 2, later for 1 |
+| Emoji sleigh ride | named on emoji 1 or 2 for 4, then one less per reveal (min 1) |
 | Boundary hunt | 1 per boundary value picked (picks are capped) |
-| Match-up | 1 per correct pair |
-| Spot the bug | critical 2, cosmetic 1, red herring 0 (picks are capped) |
+| Match-up (three of these) | 1 per correct pair |
+| Spot the bug (one of these) | critical 2, cosmetic 1, red herring 0 (picks are capped) |
 | Myth or fact / hot take | myth/fact options scored like multiple choice; for the hot take, the host picks the verdict |
 
 ## Make it yours

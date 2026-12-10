@@ -31,7 +31,7 @@ export function render(el, c, onLocked, saved) {
 
   updateCounter();
   el.append(
-    h('div', { class: 'mockapp' }, h('div', { class: 'mockbar' }, '🧝 ', c.title, h('span', {}, '● ● ●')), rows),
+    h('div', { class: 'mockapp' }, h('div', { class: 'mockbar' }, '🎅 ', c.title, h('span', {}, '● ● ●')), rows),
     counter,
     h('div', { class: 'round-actions' }, lock),
   );
