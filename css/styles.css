@@ -300,6 +300,10 @@ body::before {
 .host-answer li + li { margin-top: 6px; }
 .host-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .host-row strong { font-family: 'Bangers', cursive; font-size: 28px; margin-right: auto; }
+.host-cast { display: grid; gap: 10px; justify-items: start; }
+.host-cast h3 { margin-top: 0; }
+.host-cast label { display: grid; gap: 4px; width: 100%; }
+.host-cast input { font: inherit; padding: 6px 10px; border: 3px solid var(--ink); border-radius: 8px; }
 
 /* ---------- EMOJI ---------- */
 .etiles { display: flex; justify-content: center; gap: 22px; margin: 10px 0 6px; }

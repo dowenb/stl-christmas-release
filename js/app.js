@@ -1,5 +1,5 @@
 import { CHALLENGES } from './content.js';
-import { CAST, COUNTDOWN_SECONDS, fillCast, playersText } from './cast.js';
+import { CAST, COUNTDOWN_SECONDS, fillCast, playersText, setCast } from './cast.js';
 import { scoreAnswer, maxPresents, totalMax, outcome } from './scoring.js';
 import {
   createState, recordResult, isDelivered, applyNudge, delivered,
@@ -13,7 +13,6 @@ import { h } from './rounds/ui.js';
 const $ = (id) => document.getElementById(id);
 const storage = (() => { try { return window.localStorage; } catch { return null; } })();
 const MAX = totalMax(CHALLENGES);
-const PLAYERS = playersText(CAST);
 
 let state = loadState(storage);
 let timer = null;
@@ -52,7 +51,7 @@ function renderMeter() {
 const STAMPS = { full: '✔ DELIVERED', partial: '◐ PARTLY DELIVERED', none: '✘ NOT DELIVERED' };
 
 function renderHome() {
-  $('castLine').textContent = `Host: ${CAST.host} · Elves on duty: ${PLAYERS}`;
+  $('castLine').textContent = `Host: ${CAST.host} · Elves on duty: ${playersText(CAST)}`;
   $('grid').replaceChildren(...CHALLENGES.map((c, i) => {
     const done = isDelivered(state, c.id);
     const result = done && outcome(state.results[c.id], maxPresents(c));
@@ -147,7 +146,7 @@ function lockIn(c, answer) {
   state = recordResult(state, c.id, n, answer);
   save();
 
-  const head = outcome(n, max) === 'full' ? `🎉 Full delivery! ${PLAYERS} delivered 🎁 × ${n}`
+  const head = outcome(n, max) === 'full' ? `🎉 Full delivery! ${playersText(CAST)} delivered 🎁 × ${n}`
     : n > 0 ? `🛷 Partial delivery: 🎁 × ${n} of ${max}`
       : `🏠 Stuck in the chimney! 0 of ${max}, but there's a lesson in it`;
   $('rHead').textContent = head;
@@ -213,7 +212,7 @@ function showEnding() {
   const n = delivered(state, MAX);
   const { title, line } = endingFor(n, MAX);
   $('eTitle').textContent = title;
-  $('eCount').textContent = `${PLAYERS} delivered ${n} of ${MAX} presents!`;
+  $('eCount').textContent = `${playersText(CAST)} delivered ${n} of ${MAX} presents!`;
   $('eLine').textContent = line;
   $('snow').replaceChildren(...Array.from({ length: 40 }, () => h('span', {
     style: `left:${Math.random() * 100}%;animation-duration:${4 + Math.random() * 6}s;animation-delay:${-Math.random() * 8}s`,
@@ -243,6 +242,16 @@ if (channel) {
       renderClock(timer.remaining());
     }
     if (m.type === 'nudge') nudge(m.delta);
+    if (m.type === 'cast') {
+      setCast(m.cast);
+      renderHome();
+      if (current) {
+        $('cTitle').textContent = fillCast(current.title);
+        $('cPrompt').textContent = fillCast(current.prompt);
+        $('rWhy').textContent = fillCast(current.why);
+        $('rTalk').textContent = fillCast(current.talkAbout);
+      }
+    }
     if (m.type === 'resetShow') {
       state = createState();
       save();
