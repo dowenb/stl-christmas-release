@@ -39,7 +39,7 @@ Best shown full screen at 1920×1080. The host clicks everything on the players'
 
 ## Make it yours
 
-- **Names:** edit `js/cast.js`. Content can use `{host}` and `{players}`.
+- **Names:** the defaults are *Host*, *Player 1* and *Player 2*, set in `DEFAULT_CAST` in `js/cast.js`. Edit them there to change what a fresh browser shows. To change them for one show without editing code, open the host window (press **H**), fill in **Names** and press **Save names**. The game screen updates straight away. Saved names stay in that browser until you change them: **Reset show** keeps them. Clear both fields and save to go back to the defaults. Content can use `{host}` and `{players}`.
 - **Countdown:** `COUNTDOWN_SECONDS` in `js/cast.js` (default 3).
 - **Questions:** edit `js/content.js`. Run `npm test` afterwards: the content test checks every challenge has the right shape.
 

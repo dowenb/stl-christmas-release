@@ -1,6 +1,6 @@
 // The host window: timer, nudges, reset and the current answer. Talks to the game over BroadcastChannel.
 import { CHALLENGES } from './content.js';
-import { fillCast } from './cast.js';
+import { CAST, castFrom, fillCast, setCast } from './cast.js';
 import { answerLines } from './answers.js';
 import { formatClock } from './timer.js';
 import { TYPE_LABELS } from './rounds/index.js';
@@ -35,5 +35,15 @@ $('nudgeDown').onclick = () => send({ type: 'nudge', delta: -1 });
 $('nudgeUp').onclick = () => send({ type: 'nudge', delta: 1 });
 $('resetShow').onclick = () => {
   if (confirm('Reset the whole show? All delivered presents go back under the tree.')) send({ type: 'resetShow' });
+};
+$('castHost').value = CAST.host;
+$('castPlayers').value = CAST.players.join(', ');
+$('castForm').onsubmit = (e) => {
+  e.preventDefault();
+  setCast(castFrom($('castHost').value, $('castPlayers').value));
+  $('castHost').value = CAST.host;
+  $('castPlayers').value = CAST.players.join(', ');
+  shownId = null; // redraw the answer with the new names on the next status
+  send({ type: 'cast', cast: CAST });
 };
 send({ type: 'hello' });
