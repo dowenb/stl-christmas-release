@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { scoreAnswer, maxPresents, totalMax, outcome } from '../js/scoring.js';
 
 const choice = { type: 'choice', options: [{ text: 'a', presents: 0 }, { text: 'b', presents: 1 }, { text: 'c', presents: 2 }] };
-const emoji = { type: 'emoji', emojis: ['🧭', '🗺️', '🔦', '🧝'], answer: 'Exploratory testing' };
+const emoji = { type: 'emoji', emojis: ['🧭', '🗺️', '🔦', '🤔'], answer: 'Exploratory testing' };
 const bounds = { type: 'boundaries', values: [0, 1, 5, 10, 11, 20], edges: [0, 1, 10, 11] };
 const match = { type: 'match', pairs: [{}, {}, {}, {}] };
 const bug = { type: 'bug', picks: 2, hotspots: [{ id: 'a', presents: 2 }, { id: 'b', presents: 1 }, { id: 'c', presents: 0 }] };
@@ -15,11 +15,10 @@ test('choice-like rounds score the chosen option', () => {
   assert.equal(maxPresents(choice), 2);
 });
 
-test('emoji: solved early 2, solved late 1, gave up 0', () => {
-  assert.equal(scoreAnswer(emoji, { solved: true, revealed: 2 }), 2);
-  assert.equal(scoreAnswer(emoji, { solved: true, revealed: 3 }), 1);
+test('emoji: 4 on the first two emojis, one less per reveal after, gave up 0', () => {
+  assert.deepEqual([1, 2, 3, 4, 5, 6].map((revealed) => scoreAnswer(emoji, { solved: true, revealed })), [4, 4, 3, 2, 1, 1]);
   assert.equal(scoreAnswer(emoji, { solved: false, revealed: 4 }), 0);
-  assert.equal(maxPresents(emoji), 2);
+  assert.equal(maxPresents(emoji), 4);
 });
 
 test('boundaries: one present per distinct edge picked', () => {
@@ -40,7 +39,7 @@ test('bug: sum of picked hotspots, max is the best `picks` hotspots', () => {
 });
 
 test('totalMax sums every challenge max', () => {
-  assert.equal(totalMax([choice, emoji, bounds, match, bug]), 2 + 2 + 4 + 4 + 3);
+  assert.equal(totalMax([choice, emoji, bounds, match, bug]), 2 + 4 + 4 + 4 + 3);
 });
 
 test('outcome is full, partial or none', () => {

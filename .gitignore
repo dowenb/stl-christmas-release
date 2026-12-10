@@ -11,3 +11,5 @@ Thumbs.db
 
 # Playwright MCP screenshots and snapshots
 .playwright-mcp/
+# Playwright CLI output (may contain credentials)
+.playwright-cli/

@@ -59,7 +59,9 @@ body::before {
 
 /* ---------- HOME ---------- */
 #home > :not(.snow) { position: relative; z-index: 1; }
-#home { padding-bottom: 150px; }
+/* one screen tall: the presents take whatever height is left, so nothing scrolls */
+#home { padding-bottom: 60px; height: max(100vh, 820px); } /* shorter windows scroll rather than crush the presents */
+#home.active { display: flex; flex-direction: column; }
 /* snowbank along the bottom of the tree screen */
 #home::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 110px; z-index: 0; pointer-events: none;
@@ -72,6 +74,34 @@ body::before {
 #home .snow { z-index: 0; }
 #home .snow span { font-size: 26px; opacity: .55; animation-name: drift; }
 @keyframes drift { to { transform: translateY(115vh) translateX(40px) rotate(180deg); } }
+
+/* Start state: title, cast and the GO button. Tree state (.started): just the banner, meter and presents. */
+#home:not(.started) :is(.meter, .tree-row, .release-row) { display: none; }
+#home.started :is(.kicker, .show-name, .cast-line, .go-row) { display: none; }
+#home:not(.started) .masthead { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+#home:not(.started) .masthead h1 { font-size: clamp(56px, min(8vw, 12vh), 150px); }
+#home.started .masthead h1 { font-size: clamp(40px, min(6vw, 9vh), 96px); }
+#home.started .masthead h1 .banner { margin-top: 0; }
+.go-row { margin-top: 48px; }
+.btn-go {
+  font-size: clamp(40px, 5vw, 80px); padding: 18px 56px; border-width: 6px; border-radius: 22px; box-shadow: 10px 10px 0 var(--ink);
+  background: var(--p2); animation: wobble 1.6s ease-in-out infinite;
+}
+.btn-go:hover { background: var(--gold); }
+.go-line { margin-top: 26px; font-size: 28px; }
+
+/* snow wall that wipes from the start screen to the tree; runners lead from its right edge */
+#rush {
+  position: fixed; top: 0; left: 0; height: 100vh; width: 130vw; z-index: 70; pointer-events: none; display: none;
+  background: radial-gradient(#cfe8ff 4px, transparent 4px) 0 0 / 46px 46px, linear-gradient(90deg, transparent, #f4fbff 25vw, #fff);
+}
+#rush.show { display: block; }
+.runners {
+  position: absolute; left: 100%; top: 50%; translate: 0 -50%; white-space: nowrap; font-size: min(22vh, 200px);
+  filter: drop-shadow(6px 6px 0 var(--ink)); animation: hop .22s ease-in-out infinite alternate;
+}
+@keyframes hop { to { margin-top: -30px; } }
+.runners .flip { display: inline-block; transform: scaleX(-1); } /* emoji reindeer face left; mirror them to run right */
 
 /* fairy lights strung across the top */
 .lights { display: flex; justify-content: space-between; margin: -8px -12px 10px; padding: 0 8px; border-top: 3px solid var(--ink); }
@@ -87,18 +117,19 @@ body::before {
 @keyframes twinkle { 50% { opacity: .45; box-shadow: none; } 0%, 100% { box-shadow: 0 0 14px 4px var(--glow); } }
 
 .masthead { text-align: center; margin-bottom: 10px; }
-.masthead .kicker { font-size: 22px; margin-bottom: 16px; }
-.masthead h1 { font-size: clamp(48px, 5.4vw, 88px); color: var(--gold); }
-.masthead h1 span {
+.masthead .kicker { font-size: 22px; margin-bottom: 10px; }
+.masthead h1 { font-size: clamp(40px, min(5.4vw, 8.2vh), 88px); color: var(--gold); }
+.show-name { display: block; }
+.masthead h1 .banner {
   display: inline-block; margin-top: 12px; padding: 4px 30px 0; font-size: .6em; color: #fff;
   background: var(--red); border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); transform: rotate(-1.5deg);
 }
 .cast-line {
-  display: inline-block; margin-top: 18px; font-size: 24px; color: var(--ink); background: var(--snow);
+  display: inline-block; margin-top: 12px; font-size: 24px; color: var(--ink); background: var(--snow);
   border: 3px solid var(--ink); border-radius: 30px; padding: 4px 22px; box-shadow: 4px 4px 0 var(--ink);
 }
 
-.meter { max-width: 1200px; margin: 0 auto 18px; }
+.meter { width: min(100%, 1200px); margin: 0 auto 18px; }
 .meter-track {
   position: relative; height: 34px; border: 4px solid var(--ink); border-radius: 20px;
   background: repeating-linear-gradient(90deg, #fff 0 18px, #ffe3e3 18px 36px);
@@ -109,7 +140,8 @@ body::before {
   position: absolute; top: -38px; left: 0; transform: translateX(-50%);
   font-size: 52px; line-height: 1; transition: left .8s cubic-bezier(.2,1.3,.4,1); filter: drop-shadow(3px 3px 0 var(--ink));
 }
-.sleigh span {
+.sleigh .sled { display: inline-block; transform: scaleX(-1); } /* the emoji faces left; face it toward 25 Dec */
+.sleigh #sleighDay {
   position: absolute; top: 76px; left: 50%; transform: translateX(-50%); white-space: nowrap;
   font-family: 'Bangers', cursive; font-size: 18px; color: var(--ink); background: var(--gold);
   border: 2px solid var(--ink); border-radius: 6px; padding: 0 6px;
@@ -118,13 +150,15 @@ body::before {
 .meter-labels strong { font-size: 30px; color: var(--gold); text-shadow: 2px 2px 0 var(--ink); }
 .meter-labels .ship { background: var(--red); color: #fff; border: 3px solid var(--ink); padding: 0 10px; box-shadow: 3px 3px 0 var(--ink); transform: rotate(2deg); }
 
-.tree-row { display: flex; align-items: flex-end; justify-content: center; gap: 18px; }
+.tree-row { flex: 1; min-height: 0; container-type: size; display: flex; align-items: center; justify-content: center; gap: 18px; }
 .deco { font-size: 100px; filter: drop-shadow(5px 5px 0 var(--ink)); }
-.deco-row { text-align: center; font-size: 40px; letter-spacing: 14px; margin-top: 22px; filter: drop-shadow(3px 3px 0 var(--ink)); }
-.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; width: min(100%, 1100px); }
+.deco-row { text-align: center; font-size: 40px; letter-spacing: 14px; margin-top: 12px; filter: drop-shadow(3px 3px 0 var(--ink)); }
+/* 3 rows of 16:9 presents + 2 gaps fit the row height: width = (height - 48px) * 64/27 + 72px */
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; width: min(100% - 260px, 1600px, (100cqh - 40px) * 2.37 + 72px); }
 
 .present {
   position: relative; aspect-ratio: 16 / 9; border: 5px solid var(--ink); border-radius: 10px;
+  container-type: inline-size; /* number, bow and label scale with the present (cqw) */
   box-shadow: 8px 8px 0 var(--ink); cursor: pointer; overflow: hidden; color: var(--ink);
   font: inherit; transition: transform .12s, box-shadow .12s;
   background-image:
@@ -137,14 +171,14 @@ body::before {
 .present:nth-child(odd) { transform: rotate(-1.5deg); }
 .present:nth-child(even) { transform: rotate(1.5deg); }
 .present:hover { transform: scale(1.05); box-shadow: 12px 12px 0 var(--ink); z-index: 2; }
-.present .bow { position: absolute; z-index: 2; top: 2px; left: 50%; transform: translateX(-50%); font-size: 40px; }
+.present .bow { position: absolute; z-index: 2; top: 2px; left: 50%; transform: translateX(-50%); font-size: min(64px, 16cqw); }
 .present .num {
-  position: absolute; z-index: 3; top: 8px; left: 10px; width: 52px; height: 52px; border-radius: 50%;
-  background: var(--ink); color: #fff; font-family: 'Bangers', cursive; font-size: 32px;
+  position: absolute; z-index: 3; top: 8px; left: 10px; width: min(80px, 21cqw); height: min(80px, 21cqw); border-radius: 50%;
+  background: var(--ink); color: #fff; font-family: 'Bangers', cursive; font-size: min(50px, 13cqw);
   display: flex; align-items: center; justify-content: center;
 }
 .present .ptitle {
-  position: absolute; z-index: 3; left: 10px; right: 10px; bottom: 10px; font-size: 20px; line-height: 1.1;
+  position: absolute; z-index: 3; left: 10px; right: 10px; bottom: 10px; font-size: min(32px, 8cqw); line-height: 1.1;
   background: #fff; border: 3px solid var(--ink); border-radius: 8px; padding: 4px 6px; text-align: center;
 }
 /* dim a played present but keep its stamp at full colour */
@@ -152,19 +186,20 @@ body::before {
 .present.delivered > :not(.stamp) { opacity: .45; }
 .present .stamp {
   position: absolute; z-index: 4; top: 34%; left: 50%; transform: translateX(-50%) rotate(-10deg);
-  font-family: 'Bangers', cursive; font-size: 30px; color: #fff; background: var(--green);
+  font-family: 'Bangers', cursive; font-size: 12cqw; color: #fff; background: var(--green);
   border: 3px solid var(--ink); padding: 2px 12px; white-space: nowrap;
 }
-.present .stamp.partial { background: var(--p1); color: var(--ink); font-size: 24px; }
-.present .stamp.none { background: var(--p0); font-size: 26px; }
+.present .stamp.partial { background: var(--p1); color: var(--ink); font-size: 9cqw; }
+.present .stamp.none { background: var(--p0); font-size: 10.5cqw; }
 .c0 { background-color: var(--red); } .c1 { background-color: var(--green); } .c2 { background-color: #2f6fe0; }
 .c3 { background-color: var(--gold); } .c4 { background-color: #9b4de0; } .c5 { background-color: #14a3a3; }
 .release-row { text-align: center; margin-top: 24px; }
+.release-row:has(> [hidden]) { display: none; } /* no gap until release day */
 .btn-release { background: var(--p2); font-size: 36px; animation: wobble 1.2s ease-in-out infinite; }
 @keyframes wobble { 50% { transform: rotate(-2deg) scale(1.04); } }
 
 /* ---------- CHALLENGE ---------- */
-.challenge-inner { max-width: 1400px; margin: 0 auto; }
+.challenge-inner { max-width: 1400px; margin: 0 auto; transform-origin: top center; }
 .challenge-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
 .challenge-head .tag { font-size: 24px; margin-bottom: 12px; }
 .challenge-title { text-align: left; font-size: clamp(44px, 5vw, 72px); }
@@ -286,12 +321,20 @@ body::before {
 .picks-left { text-align: center; font-family: 'Bangers', cursive; font-size: 28px; letter-spacing: 1px; margin-top: 16px; color: var(--gold); }
 
 /* ---------- MATCH ---------- */
-.match { display: grid; grid-template-columns: 1fr 1.6fr; gap: 28px; }
+.match { position: relative; display: grid; grid-template-columns: 1fr 1.6fr; gap: 14px 120px; } /* wide column gap leaves room for the lines */
+.mlines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.mlines line { stroke: var(--ink); stroke-width: 6; stroke-linecap: round; } /* fallback, so a line never draws invisible */
+/* each term has its own colour: its badge, its description's badge and the line between them */
+.match { --l1: #9b4de0; --l2: #14a3a3; --l3: #ff8c1a; --l4: #ff5fa2; }
+[data-link="1"] { --link: var(--l1); } [data-link="2"] { --link: var(--l2); } [data-link="3"] { --link: var(--l3); } [data-link="4"] { --link: var(--l4); }
+.mterm.selected { outline-color: var(--tc); background: color-mix(in srgb, var(--tc) 25%, #fff); } /* picked term shows the colour its link will be */
+.mlines .l1 { stroke: var(--l1); } .mlines .l2 { stroke: var(--l2); } .mlines .l3 { stroke: var(--l3); } .mlines .l4 { stroke: var(--l4); }
+.mlines line.p2 { stroke: var(--p2); } .mlines line.p0 { stroke: var(--p0); stroke-dasharray: 12 10; }
 .mcol { display: grid; grid-auto-rows: 1fr; gap: 14px; } /* columns stretch to the same height, so rows line up */
 .mterm { font-family: 'Bangers', cursive; font-size: 36px; letter-spacing: 1px; }
 .mterm[data-link]:not([data-link=""])::after, .mdesc[data-link]:not([data-link=""])::after {
   content: attr(data-link); position: absolute; top: -14px; right: -12px; width: 40px; height: 40px; border-radius: 50%;
-  background: #2f6fe0; color: #fff; border: 3px solid var(--ink); font-family: 'Bangers', cursive; font-size: 24px;
+  background: var(--link); color: #fff; border: 3px solid var(--ink); font-family: 'Bangers', cursive; font-size: 24px;
   display: flex; align-items: center; justify-content: center;
 }
 .mfix { display: block; font-family: 'Comic Neue', sans-serif; font-size: 20px; letter-spacing: 0; margin-top: 4px; }

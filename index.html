@@ -18,11 +18,15 @@
   <div class="lights" id="lights" aria-hidden="true"></div>
   <header class="masthead">
     <div class="kicker">SANTA'S ELF ENGINEERING TEAM PRESENTS</div>
-    <h1 class="comic-title">SOFTWARE TESTING LIVE<br><span>THE CHRISTMAS RELEASE</span></h1>
+    <h1 class="comic-title"><span class="show-name">SOFTWARE TESTING LIVE</span><span class="banner">THE CHRISTMAS RELEASE</span></h1>
     <p class="cast-line" id="castLine"></p>
+    <div class="go-row">
+      <button class="btn btn-go" id="goBtn">🛷 START THE SPRINT!</button>
+      <p class="go-line">…and save Christmas: get every gift on the sleigh by 25 December</p>
+    </div>
   </header>
   <div class="meter" id="meter" aria-live="polite">
-    <div class="meter-track"><div class="meter-fill" id="meterFill"></div><div class="sleigh" id="sleigh">🛷<span id="sleighDay">1 DEC</span></div></div>
+    <div class="meter-track"><div class="meter-fill" id="meterFill"></div><div class="sleigh" id="sleigh"><span class="sled">🛷</span><span id="sleighDay">1 DEC</span></div></div>
     <div class="meter-labels"><span>🎅 SPRINT START</span><strong id="meterCount">0 of 0 presents delivered</strong><span class="ship">SHIP IT: 25 DEC 🎄</span></div>
   </div>
   <div class="tree-row">
@@ -31,7 +35,7 @@
     <span class="deco">🎄</span>
   </div>
   <div class="release-row"><button class="btn btn-release" id="releaseBtn" hidden>🚀 IT'S RELEASE DAY! ▶</button></div>
-  <div class="deco-row" aria-hidden="true">⭐ ❄️ 🧸 🚂 🪀 🔔 🍪 🦌 🧝 ❄️ ⭐</div>
+  <div class="deco-row" aria-hidden="true">⭐ ❄️ 🧸 🚂 🪀 🔔 🍪 🦌 🎁 ❄️ ⭐</div>
 </section>
 
 <!-- ============ CHALLENGE ============ -->
@@ -83,6 +87,9 @@
     </div>
   </div>
 </div>
+
+<!-- ============ START TRANSITION: Santa and two elves drag a snow wall across ============ -->
+<div id="rush" aria-hidden="true"><div class="runners">💨<span class="flip">🦌🦌🎅</span></div></div>
 
 <!-- ============ PRE-START COUNTDOWN ============ -->
 <div id="countdown" aria-live="assertive">

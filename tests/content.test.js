@@ -9,8 +9,10 @@ test('there are 12 challenges with ids 1..12', () => {
   assert.deepEqual(CHALLENGES.map((c) => c.id), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
 });
 
-test('six round types, two each (myth + hot take share round 6)', () => {
-  for (const t of ['choice', 'emoji', 'boundaries', 'match', 'bug']) assert.equal(ofType(t).length, 2, t);
+test('round types: three match-ups, one spot the bug, two of the rest (myth + hot take share a slot)', () => {
+  for (const t of ['choice', 'emoji', 'boundaries']) assert.equal(ofType(t).length, 2, t);
+  assert.equal(ofType('match').length, 3);
+  assert.equal(ofType('bug').length, 1);
   assert.equal(ofType('myth').length, 1);
   assert.equal(ofType('hottake').length, 1);
 });
